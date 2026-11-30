@@ -1,38 +1,80 @@
 
 import java.util.Scanner;
+import java.util.Arrays;
 
 public class string {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        int n = sc.nextInt();
         String s = sc.next();
+        int n = s.length();
 
-        String Original = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-        String Key = "PgEfTYaWGHjDAmxQqFLRpCJBownyUKZXkbvzIdshurMilNSVOtec#@_!=.+-*/";
+        if (n == 1) {
+            System.out.println(s);
+            return;
+        }
 
         String ans = "";
 
-        for (int i = 0; i < s.length(); i++) {
+        for (int i = 1; i < n; i++) {
 
-            char ch = s.charAt(i);
+            String x = s.substring(0, i);
+            String y = s.substring(i);
 
-            if (n == 1) {
-                int pos = Original.indexOf(ch);
-                ans = ans + Key.charAt(pos);
-            } else {
-                int pos = Key.indexOf(ch);
-                ans = ans + Original.charAt(pos);
+            char[] a = x.toCharArray();
+            char[] b = y.toCharArray();
+
+            Arrays.sort(a);
+            Arrays.sort(b);
+
+            String temp = new String(a) + new String(b);
+
+            if (i == 1 || temp.compareTo(ans) < 0) {
+                ans = temp;
             }
         }
 
         System.out.println(ans);
-
-        sc.close();
     }
 }
+
+// import java.util.Scanner;
+
+// public class string {
+// public static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+
+// int n = sc.nextInt();
+// String s = sc.next();
+
+// String Original =
+// "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+// String Key =
+// "PgEfTYaWGHjDAmxQqFLRpCJBownyUKZXkbvzIdshurMilNSVOtec#@_!=.+-*/";
+
+// String ans = "";
+
+// for (int i = 0; i < s.length(); i++) {
+
+// char ch = s.charAt(i);
+
+// if (n == 1) {
+// int pos = Original.indexOf(ch);
+// ans = ans + Key.charAt(pos);
+// } else {
+// int pos = Key.indexOf(ch);
+// ans = ans + Original.charAt(pos);
+// }
+// }
+
+// System.out.println(ans);
+
+// sc.close();
+// }
+// }
 
 // import java.util.Scanner;
 
