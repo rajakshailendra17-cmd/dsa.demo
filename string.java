@@ -1,43 +1,94 @@
 
-import java.util.Scanner;
-import java.util.Arrays;
+import java.util.*;
 
 public class string {
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
 
-        String s = sc.next();
-        int n = s.length();
+        boolean block = false;
 
-        if (n == 1) {
-            System.out.println(s);
-            return;
-        }
+        while (sc.hasNextLine()) {
+            String s = sc.nextLine();
+            StringBuilder ans = new StringBuilder();
 
-        String ans = "";
+            for (int i = 0; i < s.length(); i++) {
 
-        for (int i = 1; i < n; i++) {
+                if (block) {
+                    if (s.charAt(i) == '*' &&
+                            i + 1 < s.length() &&
+                            s.charAt(i + 1) == '/') {
 
-            String x = s.substring(0, i);
-            String y = s.substring(i);
+                        block = false;
+                        i++;
+                    }
+                } else {
+                    if (s.charAt(i) == '/' &&
+                            i + 1 < s.length()) {
 
-            char[] a = x.toCharArray();
-            char[] b = y.toCharArray();
+                        if (s.charAt(i + 1) == '/') {
+                            break;
+                        }
 
-            Arrays.sort(a);
-            Arrays.sort(b);
+                        if (s.charAt(i + 1) == '*') {
+                            block = true;
+                            i++;
+                        } else {
+                            ans.append(s.charAt(i));
+                        }
+                    } else {
+                        ans.append(s.charAt(i));
+                    }
+                }
+            }
 
-            String temp = new String(a) + new String(b);
-
-            if (i == 1 || temp.compareTo(ans) < 0) {
-                ans = temp;
+            if (!ans.toString().trim().isEmpty()) {
+                System.out.println(ans);
             }
         }
 
-        System.out.println(ans);
+        sc.close();
     }
 }
+
+// import java.util.Scanner;
+// import java.util.Arrays;
+
+// public class string {
+// public static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+
+// String s = sc.next();
+// int n = s.length();
+
+// if (n == 1) {
+// System.out.println(s);
+// return;
+// }
+
+// String ans = "";
+
+// for (int i = 1; i < n; i++) {
+
+// String x = s.substring(0, i);
+// String y = s.substring(i);
+
+// char[] a = x.toCharArray();
+// char[] b = y.toCharArray();
+
+// Arrays.sort(a);
+// Arrays.sort(b);
+
+// String temp = new String(a) + new String(b);
+
+// if (i == 1 || temp.compareTo(ans) < 0) {
+// ans = temp;
+// }
+// }
+
+// System.out.println(ans);
+// }
+// }
 
 // import java.util.Scanner;
 
