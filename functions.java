@@ -3,33 +3,52 @@ import java.util.*;
 public class functions {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        // check whether the number is prime or not
-        int T = sc.nextInt();
-        for (int t = 0; t < T; t++) {
-            checkPrime(sc);
-        }
+        // print no. after swapping those two numbers
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        swap(a, b);
     }
 
-    public static void checkPrime(Scanner sc) {
-        int N = sc.nextInt();
-        boolean isPrime = true;
-        if (N <= 1) {
-            isPrime = false;
-        } else {
-            for (int i = 2; i <= Math.sqrt(N); i++) {
-                if (N % i == 0) {
-                    isPrime = false;
-                    break;
-                }
-            }
-        }
-        if (isPrime) {
-            System.out.println("YES");
-        } else {
-            System.out.println("NO");
-        }
+    public static void swap(int a, int b) {
+        int temp = a;
+        a = b;
+        b = temp;
+        System.out.println(a + " " + b);
+
     }
 }
+// import java.util.*;
+
+// public class functions {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// // check whether the number is prime or not
+// int T = sc.nextInt();
+// for (int t = 0; t < T; t++) {
+// checkPrime(sc);
+// }
+// }
+
+// public static void checkPrime(Scanner sc) {
+// int N = sc.nextInt();
+// boolean isPrime = true;
+// if (N <= 1) {
+// isPrime = false;
+// } else {
+// for (int i = 2; i <= Math.sqrt(N); i++) {
+// if (N % i == 0) {
+// isPrime = false;
+// break;
+// }
+// }
+// }
+// if (isPrime) {
+// System.out.println("YES");
+// } else {
+// System.out.println("NO");
+// }
+// }
+// }
 // import java.util.*;
 
 // public class functions {
