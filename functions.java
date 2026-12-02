@@ -3,32 +3,64 @@ import java.util.*;
 public class functions {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        // whether the binary representation of a number is palindrome or not
-        int N = sc.nextInt();
-        int originalN = N; // Store the original value of N for later use
-        String binary = "";
-        while (N > 0) {
-            int rem = N % 2;
-            binary = new StringBuilder().append(rem).toString() + binary;
-            N /= 2;
+        // check whether the number is prime or not
+        int T = sc.nextInt();
+        for (int t = 0; t < T; t++) {
+            checkPrime(sc);
         }
+    }
 
-        String reversed = new StringBuilder(binary).reverse().toString();
-
-        if (binary.equals(reversed) && originalN % 2 != 0) {
+    public static void checkPrime(Scanner sc) {
+        int N = sc.nextInt();
+        boolean isPrime = true;
+        if (N <= 1) {
+            isPrime = false;
+        } else {
+            for (int i = 2; i <= Math.sqrt(N); i++) {
+                if (N % i == 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+        }
+        if (isPrime) {
             System.out.println("YES");
         } else {
             System.out.println("NO");
         }
-        // String binary = Integer.toBinaryString(N);
-        // String reversed = new StringBuilder(binary).reverse().toString();
-        // if (binary.equals(reversed)) {
-        // System.out.println("YES");
-        // } else {
-        // System.out.println("NO");
-        // }
     }
 }
+// import java.util.*;
+
+// public class functions {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// // whether the binary representation of a number is palindrome or not
+// int N = sc.nextInt();
+// int originalN = N; // Store the original value of N for later use
+// String binary = "";
+// while (N > 0) {
+// int rem = N % 2;
+// binary = new StringBuilder().append(rem).toString() + binary;
+// N /= 2;
+// }
+
+// String reversed = new StringBuilder(binary).reverse().toString();
+
+// if (binary.equals(reversed) && originalN % 2 != 0) {
+// System.out.println("YES");
+// } else {
+// System.out.println("NO");
+// }
+// // String binary = Integer.toBinaryString(N);
+// // String reversed = new StringBuilder(binary).reverse().toString();
+// // if (binary.equals(reversed)) {
+// // System.out.println("YES");
+// // } else {
+// // System.out.println("NO");
+// // }
+// }
+// }
 // import java.util.*;
 
 // public class functions {
