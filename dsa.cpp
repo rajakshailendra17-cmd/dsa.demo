@@ -1,6 +1,6 @@
-#include <iostream>
-#include <math.h>
-using namespace std;
+// #include <iostream>
+// #include <math.h>
+// using namespace std;
 
 // int main()
 // {
@@ -249,75 +249,119 @@ using namespace std;
 // }
 
 // make a program to demonstrate the account.
+// #include <iostream>
+// using namespace std;
+
+// class Account
+// {
+// private:
+//     int accountNumber;
+//     double balance;
+//     string accountHolderName;
+
+// public:
+//     // Constructor
+//     Account(int accNo, string name, double bal)
+//     {
+//         accountNumber = accNo;
+//         accountHolderName = name;
+//         balance = bal;
+//     }
+
+//     // Deposit money
+//     void deposit(double amount)
+//     {
+//         if (amount > 0)
+//         {
+//             balance = balance + amount;
+//             cout << "\nAmount Deposited Successfully";
+//         }
+//         else
+//         {
+//             cout << "\nInvalid Amount";
+//         }
+//     }
+
+//     // Withdraw money
+//     void withdraw(double amount)
+//     {
+//         if (amount > 0 && amount <= balance)
+//         {
+//             balance = balance - amount;
+//             cout << "\nAmount Withdrawn Successfully";
+//         }
+//         else
+//         {
+//             cout << "\nInsufficient Balance or Invalid Amount";
+//         }
+//     }
+
+//     // Display account details
+//     void display()
+//     {
+//         cout << "\nAccount Number: " << accountNumber;
+//         cout << "\nAccount Holder: " << accountHolderName;
+//         cout << "\nBalance: " << balance;
+//     }
+// };
+
+// int main()
+// {
+//     Account a1(101, "Rahul", 5000);
+
+//     a1.display();
+
+//     a1.deposit(2000);
+
+//     a1.withdraw(1000);
+
+//     cout << "\n\nUpdated Account Details";
+
+//     a1.display();
+
+//     return 0;
+// }
+// demonstrate the use of single inheritance in c++ reactangle(base class) : create two protectedv integer length and breadth and initialise them via parameterized constructor and add showrectagle method tol print the reactangle in the formate ractangle(length, breadth).and cuboid(derived class) : inherit publicly from rectangle, add a protected integer height and initialise all three dimension using its constructor(calling the base constructor) and add showcuboid method to print the cuboid in the format cuboid(length, breadth, height).main : craete a cuboid object with dimension 2, 3, 4 and call the both display methods to print the rectangle and cuboid dimensions.
+//
 #include <iostream>
 using namespace std;
-
-class Account
+class Rectangle
 {
-private:
-    int accountNumber;
-    double balance;
-    string accountHolderName;
+protected:
+    int length;
+    int breadth;
 
 public:
-    // Constructor
-    Account(int accNo, string name, double bal)
+    Rectangle(int l, int b)
     {
-        accountNumber = accNo;
-        accountHolderName = name;
-        balance = bal;
+        length = l;
+        breadth = b;
     }
-
-    // Deposit money
-    void deposit(double amount)
+    void showRectangle()
     {
-        if (amount > 0)
-        {
-            balance = balance + amount;
-            cout << "\nAmount Deposited Successfully";
-        }
-        else
-        {
-            cout << "\nInvalid Amount";
-        }
+        cout << "Rectangle(" << length << ", " << breadth << ")" << endl;
     }
+};
+class Cuboid : public Rectangle
+{
+protected:
+    int height;
 
-    // Withdraw money
-    void withdraw(double amount)
+public:
+    Cuboid(int l, int b, int h) : Rectangle(l, b) // initializer list to call the base class constructor
     {
-        if (amount > 0 && amount <= balance)
-        {
-            balance = balance - amount;
-            cout << "\nAmount Withdrawn Successfully";
-        }
-        else
-        {
-            cout << "\nInsufficient Balance or Invalid Amount";
-        }
+        height = h;
     }
-
-    // Display account details
-    void display()
+    void showCuboid()
     {
-        cout << "\nAccount Number: " << accountNumber;
-        cout << "\nAccount Holder: " << accountHolderName;
-        cout << "\nBalance: " << balance;
+        cout << "Cuboid(" << length << ", " << breadth << ", " << height << ")" << endl;
     }
 };
 
 int main()
 {
-    Account a1(101, "Rahul", 5000);
-
-    a1.display();
-
-    a1.deposit(2000);
-
-    a1.withdraw(1000);
-
-    cout << "\n\nUpdated Account Details";
-
-    a1.display();
-
+    Cuboid c1(2, 3, 4);
+    c1.showRectangle();
+    c1.showCuboid();
     return 0;
 }
