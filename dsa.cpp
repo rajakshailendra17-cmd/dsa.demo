@@ -365,3 +365,10 @@ int main()
     c1.showCuboid();
     return 0;
 }
+// construct multiple inheritance.
+#include <iostream>
+using namespace std;
+class Watch
+{
+public:
+    string time;

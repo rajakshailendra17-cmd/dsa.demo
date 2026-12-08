@@ -1,22 +1,48 @@
+
 import java.util.*;
 
 public class functions {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        // print no. after swapping those two numbers
-        int a = sc.nextInt();
-        int b = sc.nextInt();
-        swap(a, b);
+    // Function to calculate the equation
+    static long calculate(int x, int n) {
+        long sum = -1;
+
+        for (int i = 0; i <= n; i += 2) {
+            sum = sum + (long) Math.pow(x, i);
+        }
+
+        return sum;
     }
 
-    public static void swap(int a, int b) {
-        int temp = a;
-        a = b;
-        b = temp;
-        System.out.println(a + " " + b);
+    public static void main(String[] args) {
 
+        Scanner sc = new Scanner(System.in);
+
+        int x = sc.nextInt();
+        int n = sc.nextInt();
+
+        System.out.println(calculate(x, n));
     }
 }
+
+// import java.util.*;
+
+// public class functions {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// // print no. after swapping those two numbers
+// int a = sc.nextInt();
+// int b = sc.nextInt();
+// swap(a, b);
+// }
+
+// public static void swap(int a, int b) {
+// int temp = a;
+// a = b;
+// b = temp;
+// System.out.println(a + " " + b);
+
+// }
+// }
 // import java.util.*;
 
 // public class functions {
