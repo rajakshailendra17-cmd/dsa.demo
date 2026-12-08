@@ -1,39 +1,65 @@
 import java.util.*;
 
 public class functions {
-
-    int max(int[] arr) {
-        int max = arr[0];
-        for (int i = 1; i < arr.length; i++) {
-            if (arr[i] > max) {
-                max = arr[i];
+    static void printChar(int N, char ch) {
+        for (int j = 1; j <= N; j++) {
+            if (j != N) {
+                System.out.print(ch + " ");
+            } else {
+                System.out.print(ch);
             }
-        }
-        return max;
-    }
 
-    int min(int[] arr) {
-        int min = arr[0];
-        for (int i = 1; i < arr.length; i++) {
-            if (arr[i] < min) {
-                min = arr[i];
-            }
         }
-        return min;
+        System.out.println();
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] arr = new int[n];
-        for (int i = 0; i < n; i++) {
-            arr[i] = sc.nextInt();
+        int T = sc.nextInt();
+        for (int i = 0; i < T; i++) {
+            int N = sc.nextInt();
+            char ch = sc.next().charAt(0);
+            printChar(N, ch);
         }
-        functions f = new functions();
-        System.out.println(f.min(arr) + " " + f.max(arr));
 
     }
 }
+// import java.util.*;
+
+// public class functions {
+
+// int max(int[] arr) {
+// int max = arr[0];
+// for (int i = 1; i < arr.length; i++) {
+// if (arr[i] > max) {
+// max = arr[i];
+// }
+// }
+// return max;
+// }
+
+// int min(int[] arr) {
+// int min = arr[0];
+// for (int i = 1; i < arr.length; i++) {
+// if (arr[i] < min) {
+// min = arr[i];
+// }
+// }
+// return min;
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// int n = sc.nextInt();
+// int[] arr = new int[n];
+// for (int i = 0; i < n; i++) {
+// arr[i] = sc.nextInt();
+// }
+// functions f = new functions();
+// System.out.println(f.min(arr) + " " + f.max(arr));
+
+// }
+// }
 
 // import java.util.*;
 
