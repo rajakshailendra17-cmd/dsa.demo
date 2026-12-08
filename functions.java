@@ -1,28 +1,64 @@
-
 import java.util.*;
 
 public class functions {
-    // Function to calculate the equation
-    static long calculate(int x, int n) {
-        long sum = -1;
 
-        for (int i = 0; i <= n; i += 2) {
-            sum = sum + (long) Math.pow(x, i);
+    int max(int[] arr) {
+        int max = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
         }
+        return max;
+    }
 
-        return sum;
+    int min(int[] arr) {
+        int min = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+        return min;
     }
 
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
-
-        int x = sc.nextInt();
         int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        functions f = new functions();
+        System.out.println(f.min(arr) + " " + f.max(arr));
 
-        System.out.println(calculate(x, n));
     }
 }
+
+// import java.util.*;
+
+// public class functions {
+// // Function to calculate the equation
+// static long calculate(int x, int n) {
+// long sum = -1;
+
+// for (int i = 0; i <= n; i += 2) {
+// sum = sum + (long) Math.pow(x, i);
+// }
+
+// return sum;
+// }
+
+// public static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+
+// int x = sc.nextInt();
+// int n = sc.nextInt();
+
+// System.out.println(calculate(x, n));
+// }
+// }
 
 // import java.util.*;
 
