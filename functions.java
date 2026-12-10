@@ -1,59 +1,81 @@
 import java.util.*;
 
 public class functions {
-    static void swaprow(int[][] arr, int X, int Y, int N) {
-        for (int i = 0; i < N; i++) {
-
-            if (i == X - 1) {
-                for (int j = 0; j < N; j++) {
-                    int temp = arr[X - 1][j];
-                    arr[X - 1][j] = arr[Y - 1][j];
-                    arr[Y - 1][j] = temp;
-                }
-            }
+    static double average(double[] arr) {
+        double sum = 0;
+        for (int i = 0; i < arr.length; i++) {
+            sum += arr[i];
         }
-
-    }
-
-    static void swapcol(int[][] arr, int X, int Y, int N) {
-
-        for (int j = 0; j < N; j++) {
-            if (j == X - 1) {
-                for (int i = 0; i < N; i++) {
-                    int temp = arr[i][X - 1];
-                    arr[i][X - 1] = arr[i][Y - 1];
-                    arr[i][Y - 1] = temp;
-                }
-            }
-        }
-    }
-
-    static void printMatrix(int[][] arr, int N) {
-        for (int i = 0; i < N; i++) {
-            for (int j = 0; j < N; j++) {
-                System.out.print(arr[i][j] + " ");
-            }
-            System.out.println();
-        }
+        // return the value with 7 decimal places
+        return Math.round((sum / arr.length) * 10000000.0) / 10000000.0;
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int N = sc.nextInt(); // number of rows AND columns
-        int X = sc.nextInt();
-        int Y = sc.nextInt();
-        int[][] arr = new int[N][N];
+        int N = sc.nextInt();
+        double[] arr = new double[N];
         for (int i = 0; i < N; i++) {
-            for (int j = 0; j < N; j++) {
-                arr[i][j] = sc.nextInt();
-            }
+            arr[i] = sc.nextDouble();
         }
-
-        swaprow(arr, X, Y, N);
-        swapcol(arr, X, Y, N);
-        printMatrix(arr, N);
+        System.out.println(average(arr));
     }
 }
+// import java.util.*;
+
+// public class functions {
+// static void swaprow(int[][] arr, int X, int Y, int N) {
+// for (int i = 0; i < N; i++) {
+
+// if (i == X - 1) {
+// for (int j = 0; j < N; j++) {
+// int temp = arr[X - 1][j];
+// arr[X - 1][j] = arr[Y - 1][j];
+// arr[Y - 1][j] = temp;
+// }
+// }
+// }
+
+// }
+
+// static void swapcol(int[][] arr, int X, int Y, int N) {
+
+// for (int j = 0; j < N; j++) {
+// if (j == X - 1) {
+// for (int i = 0; i < N; i++) {
+// int temp = arr[i][X - 1];
+// arr[i][X - 1] = arr[i][Y - 1];
+// arr[i][Y - 1] = temp;
+// }
+// }
+// }
+// }
+
+// static void printMatrix(int[][] arr, int N) {
+// for (int i = 0; i < N; i++) {
+// for (int j = 0; j < N; j++) {
+// System.out.print(arr[i][j] + " ");
+// }
+// System.out.println();
+// }
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// int N = sc.nextInt(); // number of rows AND columns
+// int X = sc.nextInt();
+// int Y = sc.nextInt();
+// int[][] arr = new int[N][N];
+// for (int i = 0; i < N; i++) {
+// for (int j = 0; j < N; j++) {
+// arr[i][j] = sc.nextInt();
+// }
+// }
+
+// swaprow(arr, X, Y, N);
+// swapcol(arr, X, Y, N);
+// printMatrix(arr, N);
+// }
+// }
 
 // import java.util.*;
 
