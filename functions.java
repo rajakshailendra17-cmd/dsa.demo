@@ -1,29 +1,86 @@
 import java.util.*;
 
 public class functions {
-    static void printChar(int N, char ch) {
-        for (int j = 1; j <= N; j++) {
-            if (j != N) {
-                System.out.print(ch + " ");
-            } else {
-                System.out.print(ch);
-            }
+    static void swaprow(int[][] arr, int X, int Y, int N) {
+        for (int i = 0; i < N; i++) {
 
+            if (i == X - 1) {
+                for (int j = 0; j < N; j++) {
+                    int temp = arr[X - 1][j];
+                    arr[X - 1][j] = arr[Y - 1][j];
+                    arr[Y - 1][j] = temp;
+                }
+            }
         }
-        System.out.println();
+
+    }
+
+    static void swapcol(int[][] arr, int X, int Y, int N) {
+
+        for (int j = 0; j < N; j++) {
+            if (j == X - 1) {
+                for (int i = 0; i < N; i++) {
+                    int temp = arr[i][X - 1];
+                    arr[i][X - 1] = arr[i][Y - 1];
+                    arr[i][Y - 1] = temp;
+                }
+            }
+        }
+    }
+
+    static void printMatrix(int[][] arr, int N) {
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                System.out.print(arr[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int T = sc.nextInt();
-        for (int i = 0; i < T; i++) {
-            int N = sc.nextInt();
-            char ch = sc.next().charAt(0);
-            printChar(N, ch);
+        int N = sc.nextInt(); // number of rows AND columns
+        int X = sc.nextInt();
+        int Y = sc.nextInt();
+        int[][] arr = new int[N][N];
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                arr[i][j] = sc.nextInt();
+            }
         }
 
+        swaprow(arr, X, Y, N);
+        swapcol(arr, X, Y, N);
+        printMatrix(arr, N);
     }
 }
+
+// import java.util.*;
+
+// public class functions {
+// static void printChar(int N, char ch) {
+// for (int j = 1; j <= N; j++) {
+// if (j != N) {
+// System.out.print(ch + " ");
+// } else {
+// System.out.print(ch);
+// }
+
+// }
+// System.out.println();
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// int T = sc.nextInt();
+// for (int i = 0; i < T; i++) {
+// int N = sc.nextInt();
+// char ch = sc.next().charAt(0);
+// printChar(N, ch);
+// }
+
+// }
+// }
 // import java.util.*;
 
 // public class functions {
