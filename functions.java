@@ -1,25 +1,70 @@
-import java.util.*;
+
+import java.util.Scanner;
 
 public class functions {
-    static double average(double[] arr) {
-        double sum = 0;
-        for (int i = 0; i < arr.length; i++) {
-            sum += arr[i];
+
+    // Function to shift array elements right k times
+    static void shiftRight(int[] a, int n, int k) {
+
+        k = k % n;
+
+        for (int j = 0; j < k; j++) {
+
+            int last = a[n - 1];
+
+            for (int i = n - 1; i > 0; i--) {
+                a[i] = a[i - 1];
+            }
+
+            a[0] = last;
         }
-        // return the value with 7 decimal places
-        return Math.round((sum / arr.length) * 10000000.0) / 10000000.0;
     }
 
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
-        int N = sc.nextInt();
-        double[] arr = new double[N];
-        for (int i = 0; i < N; i++) {
-            arr[i] = sc.nextDouble();
+
+        int n = sc.nextInt();
+        int k = sc.nextInt();
+
+        int[] a = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
         }
-        System.out.println(average(arr));
+
+        shiftRight(a, n, k);
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(a[i] + " ");
+        }
+
+        sc.close();
     }
 }
+
+// import java.util.*;
+
+// public class functions {
+// static double average(double[] arr) {
+// double sum = 0;
+// for (int i = 0; i < arr.length; i++) {
+// sum += arr[i];
+// }
+// // return the value with 7 decimal places
+// return Math.round((sum / arr.length) * 10000000.0) / 10000000.0;
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// int N = sc.nextInt();
+// double[] arr = new double[N];
+// for (int i = 0; i < N; i++) {
+// arr[i] = sc.nextDouble();
+// }
+// System.out.println(average(arr));
+// }
+// }
 // import java.util.*;
 
 // public class functions {
