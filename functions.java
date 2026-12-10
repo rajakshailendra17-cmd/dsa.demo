@@ -1,22 +1,15 @@
-
 import java.util.Scanner;
 
 public class functions {
+    static void mergeArrays(int[] A, int[] B, int[] C, int N) {
 
-    // Function to shift array elements right k times
-    static void shiftRight(int[] a, int n, int k) {
-
-        k = k % n;
-
-        for (int j = 0; j < k; j++) {
-
-            int last = a[n - 1];
-
-            for (int i = n - 1; i > 0; i--) {
-                a[i] = a[i - 1];
-            }
-
-            a[0] = last;
+        // Print a new array C that holds the concatenation of array B followed by array
+        // A
+        for (int i = 0; i < N; i++) {
+            C[i] = B[i];
+        }
+        for (int i = 0; i < N; i++) {
+            C[i + N] = A[i];
         }
     }
 
@@ -24,24 +17,66 @@ public class functions {
 
         Scanner sc = new Scanner(System.in);
 
-        int n = sc.nextInt();
-        int k = sc.nextInt();
-
-        int[] a = new int[n];
-
-        for (int i = 0; i < n; i++) {
-            a[i] = sc.nextInt();
+        int N = sc.nextInt();
+        int[] A = new int[N];
+        int[] B = new int[N];
+        int[] C = new int[2 * N];
+        for (int i = 0; i < N; i++) {
+            A[i] = sc.nextInt();
+        }
+        for (int i = 0; i < N; i++) {
+            B[i] = sc.nextInt();
+        }
+        mergeArrays(A, B, C, N);
+        for (int i = 0; i < 2 * N; i++) {
+            System.out.print(C[i] + " ");
         }
 
-        shiftRight(a, n, k);
-
-        for (int i = 0; i < n; i++) {
-            System.out.print(a[i] + " ");
-        }
-
-        sc.close();
     }
 }
+// import java.util.Scanner;
+
+// public class functions {
+
+// // Function to shift array elements right k times
+// static void shiftRight(int[] a, int n, int k) {
+
+// k = k % n;
+
+// for (int j = 0; j < k; j++) {
+
+// int last = a[n - 1];
+
+// for (int i = n - 1; i > 0; i--) {
+// a[i] = a[i - 1];
+// }
+
+// a[0] = last;
+// }
+// }
+
+// public static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+
+// int n = sc.nextInt();
+// int k = sc.nextInt();
+
+// int[] a = new int[n];
+
+// for (int i = 0; i < n; i++) {
+// a[i] = sc.nextInt();
+// }
+
+// shiftRight(a, n, k);
+
+// for (int i = 0; i < n; i++) {
+// System.out.print(a[i] + " ");
+// }
+
+// sc.close();
+// }
+// }
 
 // import java.util.*;
 
