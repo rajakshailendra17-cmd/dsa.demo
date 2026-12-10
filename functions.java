@@ -1,39 +1,83 @@
-import java.util.Scanner;
+
+import java.util.*;
 
 public class functions {
-    static void mergeArrays(int[] A, int[] B, int[] C, int N) {
 
-        // Print a new array C that holds the concatenation of array B followed by array
-        // A
-        for (int i = 0; i < N; i++) {
-            C[i] = B[i];
+    static int countDistinct(int arr[], int n) {
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+            int flag = 0;
+
+            for (int j = 0; j < i; j++) {
+                if (arr[i] == arr[j]) {
+                    flag = 1;
+                    break;
+                }
+            }
+
+            if (flag == 0) {
+                count++;
+            }
         }
-        for (int i = 0; i < N; i++) {
-            C[i + N] = A[i];
-        }
+
+        return count;
     }
 
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
 
-        int N = sc.nextInt();
-        int[] A = new int[N];
-        int[] B = new int[N];
-        int[] C = new int[2 * N];
-        for (int i = 0; i < N; i++) {
-            A[i] = sc.nextInt();
-        }
-        for (int i = 0; i < N; i++) {
-            B[i] = sc.nextInt();
-        }
-        mergeArrays(A, B, C, N);
-        for (int i = 0; i < 2 * N; i++) {
-            System.out.print(C[i] + " ");
+        int n = sc.nextInt();
+
+        int arr[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
         }
 
+        System.out.println(countDistinct(arr, n));
+
+        sc.close();
     }
 }
+
+// import java.util.Scanner;
+
+// public class functions {
+// static void mergeArrays(int[] A, int[] B, int[] C, int N) {
+
+// // Print a new array C that holds the concatenation of array B followed by
+// array
+// // A
+// for (int i = 0; i < N; i++) {
+// C[i] = B[i];
+// }
+// for (int i = 0; i < N; i++) {
+// C[i + N] = A[i];
+// }
+// }
+
+// public static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+
+// int N = sc.nextInt();
+// int[] A = new int[N];
+// int[] B = new int[N];
+// int[] C = new int[2 * N];
+// for (int i = 0; i < N; i++) {
+// A[i] = sc.nextInt();
+// }
+// for (int i = 0; i < N; i++) {
+// B[i] = sc.nextInt();
+// }
+// mergeArrays(A, B, C, N);
+// for (int i = 0; i < 2 * N; i++) {
+// System.out.print(C[i] + " ");
+// }
+
+// }
+// }
 // import java.util.Scanner;
 
 // public class functions {
