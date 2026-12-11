@@ -1,36 +1,158 @@
+
 import java.util.*;
 
 public class functions {
-    // shift all zeros to the end of the array
-    static void shiftZeros(int[] arr, int n) {
+
+    // 1. Find maximum number
+    static int max(int arr[], int n) {
+        int maximum = arr[0];
+
+        for (int i = 1; i < n; i++) {
+            if (arr[i] > maximum) {
+                maximum = arr[i];
+            }
+        }
+        return maximum;
+    }
+
+    // 2. Find minimum number
+    static int min(int arr[], int n) {
+        int minimum = arr[0];
+
+        for (int i = 1; i < n; i++) {
+            if (arr[i] < minimum) {
+                minimum = arr[i];
+            }
+        }
+        return minimum;
+    }
+
+    // 3. Count prime numbers
+    static int countPrime(int arr[], int n) {
         int count = 0;
+
         for (int i = 0; i < n; i++) {
-            if (arr[i] != 0) {
-                arr[count++] = arr[i];
+            int flag = 0;
+
+            if (arr[i] > 1) {
+                for (int j = 2; j * j <= arr[i]; j++) {
+                    if (arr[i] % j == 0) {
+                        flag = 1;
+                        break;
+                    }
+                }
+
+                if (flag == 0) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    // 4. Count palindrome numbers
+    static int countPalindrome(int arr[], int n) {
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+            int num = arr[i];
+            int original = num;
+            int reverse = 0;
+
+            while (num > 0) {
+                int digit = num % 10;
+                reverse = reverse * 10 + digit;
+                num = num / 10;
+            }
+
+            if (original == reverse) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // 5. Number having maximum divisors
+    static int countmaxdivisors(int arr[], int n) {
+        int maxDivisors = 0;
+        int D = 0;
+
+        for (int i = 0; i < n; i++) {
+            int count = 0;
+
+            for (int j = 1; j <= arr[i]; j++) {
+                if (arr[i] % j == 0) {
+                    count++;
+                }
+            }
+
+            if (count > maxDivisors) {
+                maxDivisors = count;
+                D = arr[i];
+            }
+
+            // If divisor counts are equal, choose larger number
+            else if (count == maxDivisors && arr[i] > D) {
+                D = arr[i];
             }
         }
 
-        while (count < n) {
-            arr[count++] = 0;
-        }
+        return D;
     }
 
-    public static void main(String[] args) {
+    public static void main(String args[]) {
         Scanner sc = new Scanner(System.in);
 
-        int N = sc.nextInt();
-        int[] arr = new int[N];
-        for (int i = 0; i < N; i++) {
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
             arr[i] = sc.nextInt();
         }
-        shiftZeros(arr, N);
-        for (int i = 0; i < N; i++) {
-            System.out.print(arr[i] + " ");
-        }
+
+        System.out.println("The maximum number : " + max(arr, n));
+        System.out.println("The minimum number : " + min(arr, n));
+        System.out.println("The number of prime numbers : " + countPrime(arr, n));
+        System.out.println("The number of palindrome numbers : " + countPalindrome(arr, n));
+        System.out.println("The number that has the maximum number of divisors : " + countmaxdivisors(arr, n));
 
         sc.close();
     }
 }
+
+// import java.util.*;
+
+// public class functions {
+// // shift all zeros to the end of the array
+// static void shiftZeros(int[] arr, int n) {
+// int count = 0;
+// for (int i = 0; i < n; i++) {
+// if (arr[i] != 0) {
+// arr[count++] = arr[i];
+// }
+// }
+
+// while (count < n) {
+// arr[count++] = 0;
+// }
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// int N = sc.nextInt();
+// int[] arr = new int[N];
+// for (int i = 0; i < N; i++) {
+// arr[i] = sc.nextInt();
+// }
+// shiftZeros(arr, N);
+// for (int i = 0; i < N; i++) {
+// System.out.print(arr[i] + " ");
+// }
+
+// sc.close();
+// }
+// }
 // import java.util.*;
 
 // public class functions {
