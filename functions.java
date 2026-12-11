@@ -1,45 +1,77 @@
-
 import java.util.*;
 
 public class functions {
-
-    static int countDistinct(int arr[], int n) {
+    // shift all zeros to the end of the array
+    static void shiftZeros(int[] arr, int n) {
         int count = 0;
-
         for (int i = 0; i < n; i++) {
-            int flag = 0;
-
-            for (int j = 0; j < i; j++) {
-                if (arr[i] == arr[j]) {
-                    flag = 1;
-                    break;
-                }
-            }
-
-            if (flag == 0) {
-                count++;
+            if (arr[i] != 0) {
+                arr[count++] = arr[i];
             }
         }
 
-        return count;
+        while (count < n) {
+            arr[count++] = 0;
+        }
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int n = sc.nextInt();
-
-        int arr[] = new int[n];
-
-        for (int i = 0; i < n; i++) {
+        int N = sc.nextInt();
+        int[] arr = new int[N];
+        for (int i = 0; i < N; i++) {
             arr[i] = sc.nextInt();
         }
-
-        System.out.println(countDistinct(arr, n));
+        shiftZeros(arr, N);
+        for (int i = 0; i < N; i++) {
+            System.out.print(arr[i] + " ");
+        }
 
         sc.close();
     }
 }
+// import java.util.*;
+
+// public class functions {
+
+// static int countDistinct(int arr[], int n) {
+// int count = 0;
+
+// for (int i = 0; i < n; i++) {
+// int flag = 0;
+
+// for (int j = 0; j < i; j++) {
+// if (arr[i] == arr[j]) {
+// flag = 1;
+// break;
+// }
+// }
+
+// if (flag == 0) {
+// count++;
+// }
+// }
+
+// return count;
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// int n = sc.nextInt();
+
+// int arr[] = new int[n];
+
+// for (int i = 0; i < n; i++) {
+// arr[i] = sc.nextInt();
+// }
+
+// System.out.println(countDistinct(arr, n));
+
+// sc.close();
+// }
+// }
 
 // import java.util.Scanner;
 
