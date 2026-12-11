@@ -1,124 +1,126 @@
 
-import java.util.*;
+// import java.util.*;
 
-public class functions {
+// public class functions {
 
-    // 1. Find maximum number
-    static int max(int arr[], int n) {
-        int maximum = arr[0];
+// // 1. Find maximum number
+// static int max(int arr[], int n) {
+// int maximum = arr[0];
 
-        for (int i = 1; i < n; i++) {
-            if (arr[i] > maximum) {
-                maximum = arr[i];
-            }
-        }
-        return maximum;
-    }
+// for (int i = 1; i < n; i++) {
+// if (arr[i] > maximum) {
+// maximum = arr[i];
+// }
+// }
+// return maximum;
+// }
 
-    // 2. Find minimum number
-    static int min(int arr[], int n) {
-        int minimum = arr[0];
+// // 2. Find minimum number
+// static int min(int arr[], int n) {
+// int minimum = arr[0];
 
-        for (int i = 1; i < n; i++) {
-            if (arr[i] < minimum) {
-                minimum = arr[i];
-            }
-        }
-        return minimum;
-    }
+// for (int i = 1; i < n; i++) {
+// if (arr[i] < minimum) {
+// minimum = arr[i];
+// }
+// }
+// return minimum;
+// }
 
-    // 3. Count prime numbers
-    static int countPrime(int arr[], int n) {
-        int count = 0;
+// // 3. Count prime numbers
+// static int countPrime(int arr[], int n) {
+// int count = 0;
 
-        for (int i = 0; i < n; i++) {
-            int flag = 0;
+// for (int i = 0; i < n; i++) {
+// int flag = 0;
 
-            if (arr[i] > 1) {
-                for (int j = 2; j * j <= arr[i]; j++) {
-                    if (arr[i] % j == 0) {
-                        flag = 1;
-                        break;
-                    }
-                }
+// if (arr[i] > 1) {
+// for (int j = 2; j * j <= arr[i]; j++) {
+// if (arr[i] % j == 0) {
+// flag = 1;
+// break;
+// }
+// }
 
-                if (flag == 0) {
-                    count++;
-                }
-            }
-        }
-        return count;
-    }
+// if (flag == 0) {
+// count++;
+// }
+// }
+// }
+// return count;
+// }
 
-    // 4. Count palindrome numbers
-    static int countPalindrome(int arr[], int n) {
-        int count = 0;
+// // 4. Count palindrome numbers
+// static int countPalindrome(int arr[], int n) {
+// int count = 0;
 
-        for (int i = 0; i < n; i++) {
-            int num = arr[i];
-            int original = num;
-            int reverse = 0;
+// for (int i = 0; i < n; i++) {
+// int num = arr[i];
+// int original = num;
+// int reverse = 0;
 
-            while (num > 0) {
-                int digit = num % 10;
-                reverse = reverse * 10 + digit;
-                num = num / 10;
-            }
+// while (num > 0) {
+// int digit = num % 10;
+// reverse = reverse * 10 + digit;
+// num = num / 10;
+// }
 
-            if (original == reverse) {
-                count++;
-            }
-        }
-        return count;
-    }
+// if (original == reverse) {
+// count++;
+// }
+// }
+// return count;
+// }
 
-    // 5. Number having maximum divisors
-    static int countmaxdivisors(int arr[], int n) {
-        int maxDivisors = 0;
-        int D = 0;
+// // 5. Number having maximum divisors
+// static int countmaxdivisors(int arr[], int n) {
+// int maxDivisors = 0;
+// int D = 0;
 
-        for (int i = 0; i < n; i++) {
-            int count = 0;
+// for (int i = 0; i < n; i++) {
+// int count = 0;
 
-            for (int j = 1; j <= arr[i]; j++) {
-                if (arr[i] % j == 0) {
-                    count++;
-                }
-            }
+// for (int j = 1; j <= arr[i]; j++) {
+// if (arr[i] % j == 0) {
+// count++;
+// }
+// }
 
-            if (count > maxDivisors) {
-                maxDivisors = count;
-                D = arr[i];
-            }
+// if (count > maxDivisors) {
+// maxDivisors = count;
+// D = arr[i];
+// }
 
-            // If divisor counts are equal, choose larger number
-            else if (count == maxDivisors && arr[i] > D) {
-                D = arr[i];
-            }
-        }
+// // If divisor counts are equal, choose larger number
+// else if (count == maxDivisors && arr[i] > D) {
+// D = arr[i];
+// }
+// }
 
-        return D;
-    }
+// return D;
+// }
 
-    public static void main(String args[]) {
-        Scanner sc = new Scanner(System.in);
+// public static void main(String args[]) {
+// Scanner sc = new Scanner(System.in);
 
-        int n = sc.nextInt();
-        int arr[] = new int[n];
+// int n = sc.nextInt();
+// int arr[] = new int[n];
 
-        for (int i = 0; i < n; i++) {
-            arr[i] = sc.nextInt();
-        }
+// for (int i = 0; i < n; i++) {
+// arr[i] = sc.nextInt();
+// }
 
-        System.out.println("The maximum number : " + max(arr, n));
-        System.out.println("The minimum number : " + min(arr, n));
-        System.out.println("The number of prime numbers : " + countPrime(arr, n));
-        System.out.println("The number of palindrome numbers : " + countPalindrome(arr, n));
-        System.out.println("The number that has the maximum number of divisors : " + countmaxdivisors(arr, n));
+// System.out.println("The maximum number : " + max(arr, n));
+// System.out.println("The minimum number : " + min(arr, n));
+// System.out.println("The number of prime numbers : " + countPrime(arr, n));
+// System.out.println("The number of palindrome numbers : " +
+// countPalindrome(arr, n));
+// System.out.println("The number that has the maximum number of divisors : " +
+// countmaxdivisors(arr, n));
 
-        sc.close();
-    }
-}
+// sc.close();
+// }
+// }
 
 // import java.util.*;
 
