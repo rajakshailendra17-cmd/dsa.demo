@@ -2,26 +2,94 @@
 import java.util.*;
 
 public class geometry {
+
+    public static long gcd(long a, long b) {
+        while (b != 0) {
+            long temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        // if i is the divisor of n then n/i is also the divisor of n.
 
-        long n = sc.nextLong();
-        long sum = 0;
+        long a = sc.nextLong();
+        long b = sc.nextLong();
 
-        for (long i = 1; i <= n / i; i++) {
-            if (n % i == 0) {
-                sum += i;
+        long gcd = gcd(a, b);
+        long lcm = (a / gcd) * b;
 
-                if (i != n / i) {
-                    sum += n / i;
-                }
-            }
-        }
-
-        System.out.println(sum);
+        System.out.println(gcd + " " + lcm);
     }
 }
+
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// // print GCD AND LCM of two numbers
+// long a = sc.nextLong();
+// long b = sc.nextLong();
+// long gcd = 1;
+// long diff = Math.abs(a - b);
+// if (diff == 0) {
+// gcd = a;
+// } else if (a % diff == 0 && b % diff == 0) {
+// gcd = diff;
+// } else {
+// for (long i = 1; i <= Math.sqrt(diff); i++) {
+// if (diff % i == 0) {
+// long divisor1 = i;
+// long divisor2 = diff / i;
+// long maxDivisor = Math.max(divisor1, divisor2);
+// if (a % maxDivisor == 0 && b % maxDivisor == 0) {
+// gcd = Math.max(gcd, maxDivisor);
+// }
+// }
+// }
+// }
+
+// // Calculate GCD
+// for (long i = 1; i <= Math.min(a, b); i++) {
+// if (a % i == 0 && b % i == 0) {
+// gcd = i;
+// }
+// }
+
+// // Calculate LCM
+// long lcm = (a * b) / gcd;
+
+// System.out.print(gcd + " ");
+// System.out.print(lcm);
+// }
+// }
+
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// // if i is the divisor of n then n/i is also the divisor of n.
+
+// long n = sc.nextLong();
+// long sum = 0;
+
+// for (long i = 1; i <= n / i; i++) {
+// if (n % i == 0) {
+// sum += i;
+
+// if (i != n / i) {
+// sum += n / i;
+// }
+// }
+// }
+
+// System.out.println(sum);
+// }
+// }
 
 // import java.util.*;
 
