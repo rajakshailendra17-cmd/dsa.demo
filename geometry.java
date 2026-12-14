@@ -2,54 +2,78 @@
 import java.util.*;
 
 public class geometry {
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        // perform multiplication of matrix
-        // enter the number of rows and columns of first matrix
+        // if i is the divisor of n then n/i is also the divisor of n.
 
-        int r1 = sc.nextInt();
-        int c1 = sc.nextInt();
-        int[][] matrix1 = new int[r1][c1];
-        for (int i = 0; i < r1; i++) {
-            for (int j = 0; j < c1; j++) {
-                matrix1[i][j] = sc.nextInt();
-            }
-        }
-        // enter the number of rows and columns of second matrix
+        long n = sc.nextLong();
+        long sum = 0;
 
-        int r2 = sc.nextInt();
-        int c2 = sc.nextInt();
-        int[][] matrix2 = new int[r2][c2];
-        for (int i = 0; i < r2; i++) {
-            for (int j = 0; j < c2; j++) {
-                matrix2[i][j] = sc.nextInt();
-            }
-        }
+        for (long i = 1; i <= n / i; i++) {
+            if (n % i == 0) {
+                sum += i;
 
-        int[][] result = new int[r1][c2];
-
-        if (c1 != r2) {
-
-            return;
-        }
-
-        // Matrix multiplication
-        for (int i = 0; i < r1; i++) {
-            for (int j = 0; j < c2; j++) {
-                for (int k = 0; k < c1; k++) {
-                    result[i][j] += matrix1[i][k] * matrix2[k][j];
+                if (i != n / i) {
+                    sum += n / i;
                 }
             }
         }
 
-        for (int i = 0; i < r1; i++) {
-            for (int j = 0; j < c2; j++) {
-                System.out.print(result[i][j] + " ");
-            }
-            System.out.println();
-        }
+        System.out.println(sum);
     }
 }
+
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String args[]) {
+// Scanner sc = new Scanner(System.in);
+// // perform multiplication of matrix
+// // enter the number of rows and columns of first matrix
+
+// int r1 = sc.nextInt();
+// int c1 = sc.nextInt();
+// int[][] matrix1 = new int[r1][c1];
+// for (int i = 0; i < r1; i++) {
+// for (int j = 0; j < c1; j++) {
+// matrix1[i][j] = sc.nextInt();
+// }
+// }
+// // enter the number of rows and columns of second matrix
+
+// int r2 = sc.nextInt();
+// int c2 = sc.nextInt();
+// int[][] matrix2 = new int[r2][c2];
+// for (int i = 0; i < r2; i++) {
+// for (int j = 0; j < c2; j++) {
+// matrix2[i][j] = sc.nextInt();
+// }
+// }
+
+// int[][] result = new int[r1][c2];
+
+// if (c1 != r2) {
+
+// return;
+// }
+
+// // Matrix multiplication
+// for (int i = 0; i < r1; i++) {
+// for (int j = 0; j < c2; j++) {
+// for (int k = 0; k < c1; k++) {
+// result[i][j] += matrix1[i][k] * matrix2[k][j];
+// }
+// }
+// }
+
+// for (int i = 0; i < r1; i++) {
+// for (int j = 0; j < c2; j++) {
+// System.out.print(result[i][j] + " ");
+// }
+// System.out.println();
+// }
+// }
+// }
 
 // import java.util.*;
 
