@@ -4,18 +4,20 @@ import java.util.*;
 public class geometry {
     public static void main(String args[]) {
         Scanner sc = new Scanner(System.in);
-
-        long a = sc.nextLong();
-        long b = sc.nextLong();
         long n = sc.nextLong();
+        long sum = 0;
+        long ans = 0;
+        for (long i = 1; i <= n; i++) {
+            if (sum <= n) {
+                sum += i;
+            } else {
+                ans = i - 2;
+                break;
+            }
 
-        if (n % 3 == 1) {
-            System.out.println(a);
-        } else if (n % 3 == 2) {
-            System.out.println(b);
-        } else {
-            System.out.println(a ^ b);
         }
+        System.out.println(ans);
+
     }
 }
 
