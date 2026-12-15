@@ -2,42 +2,70 @@
 import java.util.*;
 
 public class geometry {
+
+    public static long fact(int n) {
+        long f = 1;
+
+        for (int i = 1; i <= n; i++) {
+            f = f * i;
+        }
+
+        return f;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         int n = sc.nextInt();
+        int r = sc.nextInt();
 
-        boolean first = true;
+        long ncr = fact(n) / (fact(r) * fact(n - r));
 
-        for (int i = 2; i <= n / i; i++) {
+        long npr = fact(n) / fact(n - r);
 
-            if (n % i == 0) {
-                int count = 0;
-
-                while (n % i == 0) {
-                    count++;
-                    n = n / i;
-                }
-
-                if (!first) {
-                    System.out.print("*");
-                }
-
-                System.out.print("(" + i + "^" + count + ")");
-                first = false;
-            }
-        }
-
-        // If n is greater than 1, it is also a prime factor.
-        if (n > 1) {
-            if (!first) {
-                System.out.print("*");
-            }
-
-            System.out.print("(" + n + "^1)");
-        }
+        System.out.println(ncr + " " + npr);
     }
 }
+
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// int n = sc.nextInt();
+
+// boolean first = true;
+
+// for (int i = 2; i <= n / i; i++) {
+
+// if (n % i == 0) {
+// int count = 0;
+
+// while (n % i == 0) {
+// count++;
+// n = n / i;
+// }
+
+// if (!first) {
+// System.out.print("*");
+// }
+
+// System.out.print("(" + i + "^" + count + ")");
+// first = false;
+// }
+// }
+
+// // If n is greater than 1, it is also a prime factor.
+// if (n > 1) {
+// if (!first) {
+// System.out.print("*");
+// }
+
+// System.out.print("(" + n + "^1)");
+// }
+// }
+// }
 
 // import java.util.*;
 
