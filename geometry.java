@@ -2,30 +2,88 @@
 import java.util.*;
 
 public class geometry {
-
-    public static long fact(int n) {
-        long f = 1;
-
-        for (int i = 1; i <= n; i++) {
-            f = f * i;
-        }
-
-        return f;
-    }
-
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
 
         int n = sc.nextInt();
-        int r = sc.nextInt();
 
-        long ncr = fact(n) / (fact(r) * fact(n - r));
+        for (int i = 0; i < n; i++) {
 
-        long npr = fact(n) / fact(n - r);
+            long num = 1;
 
-        System.out.println(ncr + " " + npr);
+            for (int j = 0; j <= i; j++) {
+
+                System.out.print(num + " ");
+
+                num = num * (i - j) / (j + 1);
+            }
+
+            System.out.println();
+        }
     }
 }
+
+// import java.util.*;
+
+// public class geometry {
+// public static long fact(int n) {
+// long fac = 1;
+// if (n == 0) {
+// return 1;
+// } else {
+// for (int i = 1; i <= n; i++) {
+// fac = fac * i;
+// }
+// return fac;
+// }
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// // print pascal triangle.
+// int n = sc.nextInt();
+// for (int i = 0; i < n; i++) {
+// for (int j = 0; j <= i; j++) {
+// if (j == 0 || j == i) {
+// System.out.print("1 ");
+// } else {
+// System.out.print((int) ((fact(i) / (fact(j) * fact(i - j)))) + " ");
+// }
+// }
+// System.out.println();
+// }
+
+// }
+// }
+
+// import java.util.*;
+
+// public class geometry {
+
+// public static long fact(int n) {
+// long f = 1;
+
+// for (int i = 1; i <= n; i++) {
+// f = f * i;
+// }
+
+// return f;
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// int n = sc.nextInt();
+// int r = sc.nextInt();
+
+// long ncr = fact(n) / (fact(r) * fact(n - r));
+
+// long npr = fact(n) / fact(n - r);
+
+// System.out.println(ncr + " " + npr);
+// }
+// }
 
 // import java.util.*;
 
