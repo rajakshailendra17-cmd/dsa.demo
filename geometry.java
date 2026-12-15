@@ -5,29 +5,69 @@ public class geometry {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        long a = sc.nextLong();
-        long b = sc.nextLong();
-        long x = sc.nextLong();
+        int n = sc.nextInt();
 
-        long start = Math.min(a, b);
-        long end = Math.max(a, b);
+        boolean first = true;
 
-        // Find first and last numbers divisible by x
-        long first = ((start + x - 1) / x) * x;
-        long last = (end / x) * x;
+        for (int i = 2; i <= n / i; i++) {
 
-        if (first > last) {
-            System.out.println(0);
-        } else {
-            long n = (last - first) / x + 1;
+            if (n % i == 0) {
+                int count = 0;
 
-            // Sum of arithmetic progression
-            long sum = n * (first + last) / 2;
+                while (n % i == 0) {
+                    count++;
+                    n = n / i;
+                }
 
-            System.out.println(sum);
+                if (!first) {
+                    System.out.print("*");
+                }
+
+                System.out.print("(" + i + "^" + count + ")");
+                first = false;
+            }
+        }
+
+        // If n is greater than 1, it is also a prime factor.
+        if (n > 1) {
+            if (!first) {
+                System.out.print("*");
+            }
+
+            System.out.print("(" + n + "^1)");
         }
     }
 }
+
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// long a = sc.nextLong();
+// long b = sc.nextLong();
+// long x = sc.nextLong();
+
+// long start = Math.min(a, b);
+// long end = Math.max(a, b);
+
+// // Find first and last numbers divisible by x
+// long first = ((start + x - 1) / x) * x;
+// long last = (end / x) * x;
+
+// if (first > last) {
+// System.out.println(0);
+// } else {
+// long n = (last - first) / x + 1;
+
+// // Sum of arithmetic progression
+// long sum = n * (first + last) / 2;
+
+// System.out.println(sum);
+// }
+// }
+// }
 // import java.util.*;
 
 // public class geometry {
