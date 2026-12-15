@@ -2,28 +2,57 @@
 import java.util.*;
 
 public class geometry {
-
-    public static long gcd(long a, long b) {
-        while (b != 0) {
-            long temp = b;
-            b = a % b;
-            a = temp;
-        }
-        return a;
-    }
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         long a = sc.nextLong();
         long b = sc.nextLong();
+        long x = sc.nextLong();
 
-        long gcd = gcd(a, b);
-        long lcm = (a / gcd) * b;
+        long start = Math.min(a, b);
+        long end = Math.max(a, b);
 
-        System.out.println(gcd + " " + lcm);
+        // Find first and last numbers divisible by x
+        long first = ((start + x - 1) / x) * x;
+        long last = (end / x) * x;
+
+        if (first > last) {
+            System.out.println(0);
+        } else {
+            long n = (last - first) / x + 1;
+
+            // Sum of arithmetic progression
+            long sum = n * (first + last) / 2;
+
+            System.out.println(sum);
+        }
     }
 }
+// import java.util.*;
+
+// public class geometry {
+
+// public static long gcd(long a, long b) {
+// while (b != 0) {
+// long temp = b;
+// b = a % b;
+// a = temp;
+// }
+// return a;
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// long a = sc.nextLong();
+// long b = sc.nextLong();
+
+// long gcd = gcd(a, b);
+// long lcm = (a / gcd) * b;
+
+// System.out.println(gcd + " " + lcm);
+// }
+// }
 
 // import java.util.*;
 
