@@ -1,28 +1,47 @@
 
 import java.util.*;
+import java.math.BigInteger;
 
 public class geometry {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        int n = sc.nextInt();
+        BigInteger N = sc.nextBigInteger();
+        BigInteger X = sc.nextBigInteger();
 
-        for (int i = 0; i < n; i++) {
-
-            long num = 1;
-
-            for (int j = 0; j <= i; j++) {
-
-                System.out.print(num + " ");
-
-                num = num * (i - j) / (j + 1);
-            }
-
-            System.out.println();
+        if (N.remainder(X).equals(BigInteger.ZERO)) {
+            System.out.println("YES");
+        } else {
+            System.out.println("NO");
         }
     }
 }
+
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+
+// int n = sc.nextInt();
+
+// for (int i = 0; i < n; i++) {
+
+// long num = 1;
+
+// for (int j = 0; j <= i; j++) {
+
+// System.out.print(num + " ");
+
+// num = num * (i - j) / (j + 1);
+// }
+
+// System.out.println();
+// }
+// }
+// }
 
 // import java.util.*;
 
