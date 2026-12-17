@@ -7,16 +7,49 @@ public class geometry {
 
         Scanner sc = new Scanner(System.in);
 
-        BigInteger N = sc.nextBigInteger();
-        BigInteger X = sc.nextBigInteger();
+        int type = sc.nextInt();
+        String n = sc.next();
+        int b = sc.nextInt();
 
-        if (N.remainder(X).equals(BigInteger.ZERO)) {
-            System.out.println("YES");
+        if (type == 1) {
+
+            // Convert base B to decimal
+            BigInteger result = new BigInteger(n, b);
+
+            System.out.println(result);
+
         } else {
-            System.out.println("NO");
+
+            // Convert decimal to base B
+            BigInteger num = new BigInteger(n);
+
+            String result = num.toString(b);
+
+            System.out.println(result.toUpperCase());
         }
+
+        sc.close();
     }
 }
+
+// import java.util.*;
+// import java.math.BigInteger;
+
+// public class geometry {
+// public static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+
+// BigInteger N = sc.nextBigInteger();
+// BigInteger X = sc.nextBigInteger();
+
+// if (N.remainder(X).equals(BigInteger.ZERO)) {
+// System.out.println("YES");
+// } else {
+// System.out.println("NO");
+// }
+// }
+// }
 
 // import java.util.*;
 
