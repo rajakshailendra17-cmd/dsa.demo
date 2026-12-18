@@ -1,20 +1,44 @@
-
 import java.util.*;
 
 public class geometry {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
-        int x1 = sc.nextInt();
-        int y1 = sc.nextInt();
-        int x2 = sc.nextInt();
-        int y2 = sc.nextInt();
-        double dist = Math.sqrt(Math.pow(y2 - y1, 2) + Math.pow(x2 - x1, 2));
-        System.out.printf("%.9f", dist);
+        int A = sc.nextInt();
+        int B = sc.nextInt();
+        int C = sc.nextInt();
+        double Area = 0;
+        boolean value = false;
+        if (((A + B) > C) && ((B + C) > A) && ((C + A) > B)) {
+            System.out.println("Valid");
+            value = true;
+        } else {
+            System.out.println("Invalid");
+        }
+        if (value) {
+            double s = (A + B + C) / 2;
+            Area = Math.sqrt(s * (s - A) * (s - B) * (s - C));
+            System.out.printf("%.6f", Area);
+        }
 
         sc.close();
     }
 }
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// int x1 = sc.nextInt();
+// int y1 = sc.nextInt();
+// int x2 = sc.nextInt();
+// int y2 = sc.nextInt();
+// double dist = Math.sqrt(Math.pow(y2 - y1, 2) + Math.pow(x2 - x1, 2));
+// System.out.printf("%.9f", dist);
+
+// sc.close();
+// }
+// }
 
 // import java.util.*;
 
