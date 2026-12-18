@@ -5,21 +5,43 @@ public class geometry {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int n = sc.nextInt();
+        long a = sc.nextLong();
+        long b = sc.nextLong();
+        long m = sc.nextLong();
 
-        double sum = 0;
+        long ans = 1;
 
-        for (int i = 1; i <= n; i++) {
-            sum += Math.log10(i);
+        for (long i = a; i <= b; i++) {
+            ans = (ans * i) % m;
         }
 
-        int count = (int) Math.floor(sum) + 1;
-
-        System.out.println("Number of digits of " + n + "! is " + count);
+        System.out.println(ans);
 
         sc.close();
     }
 }
+
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// int n = sc.nextInt();
+
+// double sum = 0;
+
+// for (int i = 1; i <= n; i++) {
+// sum += Math.log10(i);
+// }
+
+// int count = (int) Math.floor(sum) + 1;
+
+// System.out.println("Number of digits of " + n + "! is " + count);
+
+// sc.close();
+// }
+// }
 
 // import java.util.*;
 // import java.math.BigInteger;
