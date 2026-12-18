@@ -1,20 +1,72 @@
 
 import java.util.*;
-import java.math.BigInteger;
 
 public class geometry {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        BigInteger n = sc.nextBigInteger();
-        BigInteger x = BigInteger.valueOf(9999);
+        int n = sc.nextInt();
 
-        System.out.println(n.add(x));
-        System.out.println(n.multiply(x));
+        double sum = 0;
+
+        for (int i = 1; i <= n; i++) {
+            sum += Math.log10(i);
+        }
+
+        int count = (int) Math.floor(sum) + 1;
+
+        System.out.println("Number of digits of " + n + "! is " + count);
 
         sc.close();
     }
 }
+
+// import java.util.*;
+// import java.math.BigInteger;
+
+// public class geometry {
+
+// public static BigInteger fact(int f) {
+// BigInteger fac = BigInteger.ONE;
+
+// for (int i = 1; i <= f; i++) {
+// fac = fac.multiply(BigInteger.valueOf(i));
+// }
+
+// return fac;
+// }
+
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// int n = sc.nextInt();
+
+// BigInteger X = fact(n);
+
+// int count = X.toString().length();
+
+// System.out.println("Number of digits of " + n + "! is " + count);
+
+// sc.close();
+// }
+// }
+
+// import java.util.*;
+// import java.math.BigInteger;
+
+// public class geometry {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// BigInteger n = sc.nextBigInteger();
+// BigInteger x = BigInteger.valueOf(9999);
+
+// System.out.println(n.add(x));
+// System.out.println(n.multiply(x));
+
+// sc.close();
+// }
+// }
 
 // import java.util.*;
 // import java.math.BigInteger;
