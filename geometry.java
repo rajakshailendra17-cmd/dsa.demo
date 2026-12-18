@@ -5,21 +5,38 @@ public class geometry {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        long a = sc.nextLong();
-        long b = sc.nextLong();
-        long m = sc.nextLong();
-
-        long ans = 1;
-
-        for (long i = a; i <= b; i++) {
-            ans = (ans * i) % m;
-        }
-
-        System.out.println(ans);
+        int x1 = sc.nextInt();
+        int y1 = sc.nextInt();
+        int x2 = sc.nextInt();
+        int y2 = sc.nextInt();
+        double dist = Math.sqrt(Math.pow(y2 - y1, 2) + Math.pow(x2 - x1, 2));
+        System.out.printf("%.9f", dist);
 
         sc.close();
     }
 }
+
+// import java.util.*;
+
+// public class geometry {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// long a = sc.nextLong();
+// long b = sc.nextLong();
+// long m = sc.nextLong();
+
+// long ans = 1;
+
+// for (long i = a; i <= b; i++) {
+// ans = (ans * i) % m;
+// }
+
+// System.out.println(ans);
+
+// sc.close();
+// }
+// }
 
 // import java.util.*;
 
