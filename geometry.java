@@ -4,33 +4,50 @@ import java.math.BigInteger;
 
 public class geometry {
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
 
-        int type = sc.nextInt();
-        String n = sc.next();
-        int b = sc.nextInt();
+        BigInteger n = sc.nextBigInteger();
+        BigInteger x = BigInteger.valueOf(9999);
 
-        if (type == 1) {
-
-            // Convert base B to decimal
-            BigInteger result = new BigInteger(n, b);
-
-            System.out.println(result);
-
-        } else {
-
-            // Convert decimal to base B
-            BigInteger num = new BigInteger(n);
-
-            String result = num.toString(b);
-
-            System.out.println(result.toUpperCase());
-        }
+        System.out.println(n.add(x));
+        System.out.println(n.multiply(x));
 
         sc.close();
     }
 }
+
+// import java.util.*;
+// import java.math.BigInteger;
+
+// public class geometry {
+// public static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+
+// int type = sc.nextInt();
+// String n = sc.next();
+// int b = sc.nextInt();
+
+// if (type == 1) {
+
+// // Convert base B to decimal
+// BigInteger result = new BigInteger(n, b);
+
+// System.out.println(result);
+
+// } else {
+
+// // Convert decimal to base B
+// BigInteger num = new BigInteger(n);
+
+// String result = num.toString(b);
+
+// System.out.println(result.toUpperCase());
+// }
+
+// sc.close();
+// }
+// }
 
 // import java.util.*;
 // import java.math.BigInteger;
